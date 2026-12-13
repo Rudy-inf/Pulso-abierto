@@ -1,0 +1,292 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+header {
+  background-color: #1e293b;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+header p {
+  color: #94a3b8;
+  margin-bottom: 0;
+}
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+section {
+  background-color: #1e293b;
+  padding: 24px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+}
+
+section h2 {
+  margin-top: 0;
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 16px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 4px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+#resultados {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tarjeta {
+  background-color: #334155;
+  padding: 20px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 768px) {
+  #resultados {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  #resultados {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 16px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+#estado {
+  background-color: #1e293b;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Formulario de consulta */
+
+.formulario-consulta {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 16px;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.campo-formulario label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.campo-formulario input,
+.campo-formulario select {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+.campo-formulario input::placeholder {
+  color: #94a3b8;
+}
+
+.campo-formulario input:focus-visible,
+.campo-formulario select:focus-visible,
+#solo-favoritos:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+#solo-favoritos {
+  accent-color: #2563eb;
+  margin-right: 8px;
+}
+
+/* Formulario responsivo */
+
+@media (max-width: 768px) {
+  .formulario-consulta {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario-consulta button {
+    width: 100%;
+  }
+}
+
+/* Validación del formulario */
+
+.campo-formulario input[aria-invalid="true"],
+.campo-formulario select[aria-invalid="true"] {
+  border: 2px solid #f87171;
+}
+
+.campo-formulario [role="alert"] {
+  color: #fca5a5;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.campo-formulario input[aria-invalid="true"]:focus-visible,
+.campo-formulario select[aria-invalid="true"]:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.formulario-consulta {
+  align-items: start;
+}
+
+.formulario-consulta button {
+  margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+  .formulario-consulta button {
+    margin-top: 0;
+  }
+}
+
+/* Navegación principal */
+
+header nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Estilos de enlaces */
+
+header nav a,
+main a {
+  color: #93c5fd;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+header nav a:hover,
+main a:hover {
+  color: #dbeafe;
+}
+
+header nav a:focus-visible,
+main a:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Acciones de las tarjetas */
+
+.acciones-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.enlace-detalle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #93c5fd;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.enlace-detalle:hover {
+  background-color: #1e293b;
+}
+
+/* Página no encontrada */
+
+.pagina-no-encontrada {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.pagina-no-encontrada h2 {
+  color: #fca5a5;
+}
+
+.pagina-no-encontrada a {
+  display: inline-block;
+  margin-top: 16px;
+}
+header nav a[aria-current="page"] {
+  color: #f8fafc;
+  background-color: #2563eb;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
